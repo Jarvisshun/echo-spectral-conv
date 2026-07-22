@@ -1,0 +1,121 @@
+#include <supa.h>
+#include <supa_device.h>
+
+#include "spectral_conv.h"
+
+// Simple test kernel that writes a constant value
+__global__ void test_kernel(
+    float* out_ft_real,
+    float* out_ft_imag,
+    int total_elements
+) {
+    const int idx = blockIdx.x * blockDim.x + threadIdx.x;
+    if (idx >= total_elements) return;
+
+    out_ft_real[idx] = 1.0f;
+    out_ft_imag[idx] = 2.0f;
+}
+
+// Kernel for complex matrix multiplication in frequency domain
+__global__ void complex_matmul_kernel(
+    const float* __restrict__ in_ft_real,
+    const float* __restrict__ in_ft_imag,
+    const float* __restrict__ weights_real,
+    const float* __restrict__ weights_imag,
+    float* __restrict__ out_ft_real,
+    float* __restrict__ out_ft_imag,
+    int B, int C_in, int C_out,
+    int in_H, int in_W,
+    int out_H, int out_W,
+    int modes1, int modes2,
+    int out_offset_i, int out_offset_j
+) {
+    const int idx = blockIdx.x * blockDim.x + threadIdx.x;
+    const int total_elements = B * C_out * modes1 * modes2;
+
+    if (idx >= total_elements) return;
+
+    const int b = idx / (C_out * modes1 * modes2);
+    const int rem1 = idx % (C_out * modes1 * modes2);
+    const int o = rem1 / (modes1 * modes2);
+    const int rem2 = rem1 % (modes1 * modes2);
+    const int i = rem2 / modes2;
+    const int j = rem2 % modes2;
+
+    float sum_real = 0.0f;
+    float sum_imag = 0.0f;
+
+    for (int c = 0; c < C_in; c++) {
+        int in_idx = b * C_in * in_H * in_W + c * in_H * in_W + i * in_W + j;
+        int w_idx = c * C_out * modes1 * modes2 + o * modes1 * modes2 + i * modes2 + j;
+
+        float a_real = in_ft_real[in_idx];
+        float a_imag = in_ft_imag[in_idx];
+        float b_real = weights_real[w_idx];
+        float b_imag = weights_imag[w_idx];
+
+        sum_real += a_real * b_real - a_imag * b_imag;
+        sum_imag += a_real * b_imag + a_imag * b_real;
+    }
+
+    int out_i = i + out_offset_i;
+    int out_j = j + out_offset_j;
+    int out_idx = b * C_out * out_H * out_W + o * out_H * out_W + out_i * out_W + out_j;
+    out_ft_real[out_idx] = sum_real;
+    out_ft_imag[out_idx] = sum_imag;
+}
+
+extern "C" suError_t launch_test_kernel(
+    float* out_ft_real,
+    float* out_ft_imag,
+    int total_elements,
+    suStream_t stream
+) {
+    if (out_ft_real == nullptr || out_ft_imag == nullptr) {
+        return suErrorInvalidValue;
+    }
+
+    dim3 block(256);
+    dim3 grid((total_elements + block.x - 1) / block.x);
+
+    test_kernel<<<grid, block, 0, stream>>>(
+        out_ft_real, out_ft_imag, total_elements
+    );
+
+    return suGetLastError();
+}
+
+extern "C" suError_t launch_complex_matmul(
+    const float* in_ft_real, const float* in_ft_imag,
+    const float* weights_real, const float* weights_imag,
+    float* out_ft_real, float* out_ft_imag,
+    int B, int C_in, int C_out,
+    int in_H, int in_W,
+    int out_H, int out_W,
+    int modes1, int modes2,
+    int out_offset_i, int out_offset_j,
+    suStream_t stream
+) {
+    if (in_ft_real == nullptr || in_ft_imag == nullptr ||
+        weights_real == nullptr || weights_imag == nullptr ||
+        out_ft_real == nullptr || out_ft_imag == nullptr) {
+        return suErrorInvalidValue;
+    }
+
+    int total_elements = B * C_out * modes1 * modes2;
+    dim3 block(256);
+    dim3 grid((total_elements + block.x - 1) / block.x);
+
+    complex_matmul_kernel<<<grid, block, 0, stream>>>(
+        in_ft_real, in_ft_imag,
+        weights_real, weights_imag,
+        out_ft_real, out_ft_imag,
+        B, C_in, C_out,
+        in_H, in_W,
+        out_H, out_W,
+        modes1, modes2,
+        out_offset_i, out_offset_j
+    );
+
+    return suGetLastError();
+}
