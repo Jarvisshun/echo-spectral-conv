@@ -1,0 +1,21 @@
+{
+  "pure_forward": {
+    "device": "supa",
+    "batch_size": 32,
+    "atoms_per_batch": 552,
+    "ms_per_batch": 6.639,
+    "atoms_per_s": 83146.6,
+    "molecules_per_s": 4820.1,
+    "peak_memory_MB": null,
+    "mode": "pure forward (data on device)",
+    "warmup": 10,
+    "iters": 50
+  },
+  "end_to_end": {
+    "mode": "end-to-end (\u542b DataLoader + H2D)",
+    "batches": 10,
+    "atoms_per_s": 56290.4,
+    "molecules_per_s": 3137.6,
+    "ms_per_batch": 10.199
+  }
+}

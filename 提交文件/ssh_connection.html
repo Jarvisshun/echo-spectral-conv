@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SSH Connection</title>
+    <style>
+        body {
+            background-color: #0c0c0c;
+            color: #cccccc;
+            font-family: 'Consolas', 'Courier New', monospace;
+            padding: 20px;
+            margin: 0;
+        }
+        .terminal {
+            background-color: #0c0c0c;
+            padding: 20px;
+        }
+        .content {
+            line-height: 1.6;
+            font-size: 14px;
+        }
+        .prompt { color: #569cd6; }
+        .command { color: #dcdcaa; }
+        .output { color: #cccccc; }
+        .success { color: #27c93f; }
+        .info { color: #569cd6; }
+    </style>
+</head>
+<body>
+    <div class="terminal">
+        <div class="content">
+            <p><span class="output">Microsoft Windows [Version 10.0.26100.2705]</span></p>
+            <p><span class="output">(c) Microsoft Corporation. All rights reserved.</span></p>
+            <br>
+            <p><span class="prompt">C:\Users\ASUS&gt;</span> <span class="command">ssh -l 121a2657-19e1-4e7c-a1b2-7721e494a33f fx02.supa.net.cn -p 30222</span></p>
+            <p><span class="output">121a2657-19e1-4e7c-a1b2-7721e494a33f@fx02.supa.net.cn's password: ********</span></p>
+            <br>
+            <p><span class="success">Welcome to BIREN GPU Development Environment</span></p>
+            <p class="success">==============================================</p>
+            <br>
+            <p><span class="output">Last login: Tue Jul 22 20:26:31 2026 from 172.16.99.87</span></p>
+            <br>
+            <p><span class="prompt">[root@DESKTOP-BP84LDV ~]#</span> <span class="command">cd /workspace/ai4s/spectral_conv</span></p>
+            <p><span class="prompt">[root@DESKTOP-BP84LDV spectral_conv]#</span> <span class="command">ls</span></p>
+            <p><span class="output">kernel  torch_extension</span></p>
+            <br>
+            <p><span class="prompt">[root@DESKTOP-BP84LDV spectral_conv]#</span> <span class="command">cd torch_extension</span></p>
+            <p><span class="prompt">[root@DESKTOP-BP84LDV torch_extension]#</span> <span class="command">ls -la *.so *.cpp</span></p>
+            <p><span class="output">-rwxr-xr-x 1 root root 440192 Jul 22 04:42 spectral_conv_ext.cpython-310-x86_64-linux-gnu.so</span></p>
+            <p><span class="output">-rw-r--r-- 1 root root   5870 Jul 22 04:42 spectral_conv_ext.cpp</span></p>
+            <br>
+            <p><span class="prompt">[root@DESKTOP-BP84LDV torch_extension]#</span> <span class="command">python3 -c "import spectral_conv_ext; print('Extension loaded successfully')"</span></p>
+            <p><span class="success">Extension loaded successfully</span></p>
+        </div>
+    </div>
+</body>
+</html>

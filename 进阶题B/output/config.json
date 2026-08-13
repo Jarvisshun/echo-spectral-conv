@@ -1,0 +1,13 @@
+{
+  "n_epochs": 3,
+  "batch_size": 32,
+  "hidden_dim": 128,
+  "n_layers": 3,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "property_name": "gap",
+  "data_dir": "data",
+  "cache_file": "data/qm9_processed.npz",
+  "output_dir": "output_v2",
+  "seed": 42
+}

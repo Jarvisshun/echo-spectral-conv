@@ -1,0 +1,17 @@
+{
+  "modes": 12,
+  "width": 32,
+  "n_layers": 4,
+  "n_epochs": 3,
+  "batch_size": 4,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "n_train": 20,
+  "n_test": 5,
+  "T_in": 10,
+  "T_out": 1,
+  "resolution": 64,
+  "output_dir": "E:/XiaoMi Mimo develop/\u56de\u54cdEcho/\u8fdb\u9636\u9898C/output_test",
+  "log_interval": 1,
+  "seed": 42
+}

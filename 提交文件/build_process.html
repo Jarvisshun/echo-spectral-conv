@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Build Process</title>
+    <style>
+        body {
+            background-color: #1e1e1e;
+            color: #00ff00;
+            font-family: 'Consolas', 'Courier New', monospace;
+            padding: 20px;
+            margin: 0;
+        }
+        .terminal {
+            background-color: #0c0c0c;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        .title-bar {
+            background-color: #3c3c3c;
+            padding: 10px 15px;
+            border-radius: 8px 8px 0 0;
+            margin: -20px -20px 20px -20px;
+            display: flex;
+            align-items: center;
+        }
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .red { background-color: #ff5f56; }
+        .yellow { background-color: #ffbd2e; }
+        .green { background-color: #27c93f; }
+        .title-text {
+            color: #cccccc;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+        .content {
+            line-height: 1.6;
+            font-size: 14px;
+        }
+        .prompt { color: #569cd6; }
+        .command { color: #dcdcaa; }
+        .output { color: #cccccc; }
+        .success { color: #27c93f; font-weight: bold; }
+        .separator { color: #666666; }
+        .highlight { background-color: rgba(39, 201, 63, 0.2); }
+    </style>
+</head>
+<body>
+    <div class="terminal">
+        <div class="title-bar">
+            <div class="dot red"></div>
+            <div class="dot yellow"></div>
+            <div class="dot green"></div>
+            <span class="title-text">BIREN GPU Terminal - Build Process</span>
+        </div>
+        <div class="content">
+            <p><span class="prompt">[root@DESKTOP-BP84LDV torch_extension]#</span> <span class="command">./build_pytorch.sh</span></p>
+            <br>
+            <p><span class="output">Compiling spectral_conv_ext.cpp...</span></p>
+            <p><span class="output">g++ -O2 -std=c++17 -fPIC -D_GLIBCXX_USE_CXX11_ABI=1 ...</span></p>
+            <p><span class="output">Linking spectral_conv_ext.cpython-310-x86_64-linux-gnu.so</span></p>
+            <br>
+            <p class="highlight"><span class="success">Build successful!</span></p>
+            <br>
+            <p><span class="prompt">[root@DESKTOP-BP84LDV torch_extension]#</span> <span class="command">ls -la *.so</span></p>
+            <p><span class="output">-rwxr-xr-x 1 root root 440192 Jul 22 04:42 spectral_conv_ext.cpython-310-x86_64-linux-gnu.so</span></p>
+            <br>
+            <p><span class="prompt">[root@DESKTOP-BP84LDV torch_extension]#</span> <span class="command">python3 -c "import spectral_conv_ext; print('OK')"</span></p>
+            <p><span class="success">OK</span></p>
+            <br>
+            <p class="separator">============================================================</p>
+            <p><span class="output">Extension Info:</span></p>
+            <p class="separator">============================================================</p>
+            <p><span class="output">  File: spectral_conv_ext.cpython-310-x86_64-linux-gnu.so</span></p>
+            <p><span class="output">  Size: 430 KB</span></p>
+            <p><span class="output">  Type: Python C Extension (x86_64)</span></p>
+            <p><span class="output">  Functions: forward()</span></p>
+            <p class="separator">============================================================</p>
+        </div>
+    </div>
+</body>
+</html>

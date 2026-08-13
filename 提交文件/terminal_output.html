@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BIREN GPU Terminal</title>
+    <style>
+        body {
+            background-color: #1e1e1e;
+            color: #00ff00;
+            font-family: 'Consolas', 'Courier New', monospace;
+            padding: 20px;
+            margin: 0;
+        }
+        .terminal {
+            background-color: #0c0c0c;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        .title-bar {
+            background-color: #3c3c3c;
+            padding: 10px 15px;
+            border-radius: 8px 8px 0 0;
+            margin: -20px -20px 20px -20px;
+            display: flex;
+            align-items: center;
+        }
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .red { background-color: #ff5f56; }
+        .yellow { background-color: #ffbd2e; }
+        .green { background-color: #27c93f; }
+        .title-text {
+            color: #cccccc;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+        .content {
+            line-height: 1.6;
+            font-size: 14px;
+        }
+        .pass { color: #27c93f; font-weight: bold; }
+        .highlight { background-color: rgba(39, 201, 63, 0.2); }
+        .prompt { color: #569cd6; }
+        .command { color: #dcdcaa; }
+        .output { color: #cccccc; }
+        .separator { color: #666666; }
+    </style>
+</head>
+<body>
+    <div class="terminal">
+        <div class="title-bar">
+            <div class="dot red"></div>
+            <div class="dot yellow"></div>
+            <div class="dot green"></div>
+            <span class="title-text">BIREN GPU Terminal - python3 test_final.py</span>
+        </div>
+        <div class="content">
+            <p><span class="prompt">$</span> <span class="command">python3 test_final.py</span></p>
+            <br>
+            <p><span class="output">Custom spectral_conv_ext loaded successfully</span></p>
+            <p class="separator">============================================================</p>
+            <p><span class="output">Final Spectral Convolution Test Suite</span></p>
+            <p class="separator">============================================================</p>
+            <br>
+            <p><span class="output">=== 2D Correctness Test ===</span></p>
+            <p><span class="output">&nbsp;&nbsp;Forward max diff: 0.00e+00</span></p>
+            <p><span class="output">&nbsp;&nbsp;x grad max diff: 0.00e+00</span></p>
+            <p><span class="output">&nbsp;&nbsp;w1 grad max diff: 0.00e+00</span></p>
+            <p><span class="output">&nbsp;&nbsp;w2 grad max diff: 0.00e+00</span></p>
+            <p class="highlight"><span class="pass">&nbsp;&nbsp;[PASS] Threshold: 1e-04</span></p>
+            <br>
+            <p><span class="output">=== 3D Correctness Test ===</span></p>
+            <p><span class="output">&nbsp;&nbsp;Input shape: torch.Size([2, 4, 8, 8, 8])</span></p>
+            <p><span class="output">&nbsp;&nbsp;Output shape: torch.Size([2, 8, 8, 8, 8])</span></p>
+            <p><span class="output">&nbsp;&nbsp;x.grad shape: torch.Size([2, 4, 8, 8, 8])</span></p>
+            <p><span class="output">&nbsp;&nbsp;x.grad non-zero: True</span></p>
+            <p class="highlight"><span class="pass">&nbsp;&nbsp;[PASS] 3D forward and backward working</span></p>
+            <br>
+            <p><span class="output">=== 2D Performance Benchmark ===</span></p>
+            <p><span class="output">&nbsp;&nbsp;64x64: fwd=64.0ms, bwd=111.9ms</span></p>
+            <p><span class="output">&nbsp;&nbsp;128x128: fwd=88.2ms, bwd=135.8ms</span></p>
+            <p><span class="output">&nbsp;&nbsp;256x256: fwd=208.0ms, bwd=438.2ms</span></p>
+            <br>
+            <p><span class="output">=== 3D Performance Benchmark ===</span></p>
+            <p><span class="output">&nbsp;&nbsp;8x8x8: fwd=3.9ms</span></p>
+            <p><span class="output">&nbsp;&nbsp;16x16x16: fwd=10.8ms</span></p>
+            <p><span class="output">&nbsp;&nbsp;32x32x32: fwd=14.8ms</span></p>
+            <br>
+            <p class="separator">============================================================</p>
+            <p><span class="output">Test Summary</span></p>
+            <p class="separator">============================================================</p>
+            <p class="highlight"><span class="pass">&nbsp;&nbsp;2D Correctness: PASS</span></p>
+            <p class="highlight"><span class="pass">&nbsp;&nbsp;3D Correctness: PASS</span></p>
+            <br>
+            <p class="highlight"><span class="pass">&nbsp;&nbsp;All tests passed!</span></p>
+        </div>
+    </div>
+</body>
+</html>

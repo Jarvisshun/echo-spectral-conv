@@ -1,0 +1,12 @@
+# 进阶题 B: QM9 GNN 分子性质预测 依赖
+# BIREN GPU 环境 (PyTorch 2.9.0+cu128 / torch_br 1.10.0)
+
+torch>=2.0
+numpy>=1.20
+scipy>=1.10
+pandas>=2.0
+matplotlib>=3.5
+
+# 可选 (数据解析为纯 Python, 无需 rdkit / torch_geometric)
+
+# C++ extension 构建需要 gcc/g++ (>=9) 与 SUPA SDK 1.11.0.0.rc2 (BIREN)

@@ -1,0 +1,6 @@
+{
+  "test_mae": 0.024857744574546814,
+  "test_rmse": 0.03106495924293995,
+  "property": "gap",
+  "device": "supa"
+}
